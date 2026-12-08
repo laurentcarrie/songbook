@@ -1,7 +1,13 @@
 files:
-  lilypond: []
+  lilypond:
+    - theme.ly
+    - theme2.ly
+    - solo.ly
   tex: []
-  mp3: []
+  mp3:
+    - theme.mp3
+    - theme2.mp3
+    - solo.mp3
   has_mp3: true
 info:
   title: What I've Done
@@ -11,27 +17,37 @@ info:
   time_signature: null
   tags: [neosonics]
 structure:
+  - id: intro-soft
+    item: !Chords
+      title: intro soft
+      type: intro
+      rows:
+        - ' | Gm | Bf | F | Cm |x2'
   - id: intro
     item: !Chords
       title: intro
       type: intro
       rows:
-        - ' | Gm | Bf | F | Cm Gm |'
+        - ' | Gm | Bf | F | Cm |x2'
+  - id: fill
+    item: !Chords
+      title: fill
+      type: fill
+      rows:
+        - ' | Gm | Gm |'
   - id: couplet1
     item: !Chords
       title: couplet 1
       type: couplet
       rows:
-        - ' | Gm | Bf | F | Cm Gm |'
-        - ' | Bf | F | Cm Gm |'
+        - ' | Gm | Bf | F | Cm |x2'
+        - ' | Ef | HRest | F | HRest |'
   - id: refrain1
     item: !Chords
       title: refrain 1
       type: refrain
       rows:
-        - ' | Ef | F | Gm | Bf |'
-        - ' | F | Cm | Gm | Bf |'
-        - ' | F | Cm |'
+        - ' | Gm | Bf | F | Cm |x2'
   - id: couplet2
     item: !Ref
       title: couplet 2
@@ -40,21 +56,35 @@ structure:
     item: !Ref
       title: refrain 2
       link: refrain1
-  - id: pont
+  - id: fill2
     item: !Chords
-      title: pont
-      type: pont
+      title: fill
+      type: fill
       rows:
-        - ' | Gm | Bf | F | Cm |'
-        - ' | Bf | F | Cm Gm |'
+        - ' | Ef |'
+  - id: solo
+    item: !Chords
+      title: solo
+      type: solo
+      rows:
+        - ' | Gm | Bf | F | Cm |x2'
+  - id: fill3
+    item: !Chords
+      title: fill
+      type: fill
+      rows:
+        - ' | Gm |'
   - id: refrain3
     item: !Ref
       title: refrain 3
+      link: refrain1
+  - id: refrain4
+    item: !Ref
+      title: refrain 4
       link: refrain1
   - id: final
     item: !Chords
       title: final
       type: couplet2
       rows:
-        - ' | Bf | F | Cm Gm |'
-        - ' | Bf | F | Cm Gm |'
+        - ' | Gm | HRest | HRest | HRest |'

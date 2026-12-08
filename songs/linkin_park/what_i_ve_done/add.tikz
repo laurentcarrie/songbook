@@ -1,0 +1,34 @@
+\foreach \b in {17,18}{
+  \path (\BAR{\b}) +(0,-.3*\yr) coordinate (A) ;
+  \node[color=red] at (A) {\cursive\bfseries\fontsize{9pt}{9pt}\selectfont silent} ;
+}
+
+\node[draw=red,ultra thick,dotted,circle,minimum size=0.8*\xr cm] (c58) at ($(\BAR{58}) + (0.8*\xr,0)$) {} ;
+\node[red,font=\large\bfseries,anchor=west] (n58) at ($(\BAR{58}) + (2.2*\xr,0)$) {\#58, Cm D} ;
+\draw[red,ultra thick,dotted,-latex] (n58) -- (c58) ;
+
+\foreach \b in {85,86,87,88}{
+  \path (\BAR{\b}) +(0,-.3*\yr) coordinate (A) ;
+  \node[color=red] at (A) {\cursive\bfseries\fontsize{9pt}{9pt}\selectfont cool} ;
+}
+
+\node[anchor=north west] (theme) at ($(\BAR{4}) + (1.2*\xr,.5*\yr)$) {\songly{theme}} ;
+\node[anchor=south west,font=\large\bfseries] at (theme.north west) {theme} ;
+
+\node[anchor=north west] (solo) at ($(\BAR{58}) + (3.0*\xr,-1.2*\yr)$) {\scalebox{0.72}{\begin{minipage}{13.5cm}\songly{solo}\end{minipage}}} ;
+\node[anchor=south west,font=\large\bfseries] at (solo.north west) {solo} ;
+
+\node[anchor=north west] (theme2) at ($(\BAR{34}) + (1.2*\xr,1.0*\yr)$) {\scalebox{0.75}{\begin{minipage}{9.5cm}\songly{theme2}\end{minipage}}} ;
+\node[anchor=south west,font=\large\bfseries] at (theme2.north west) {theme2} ;
+
+\path ($(\BAR{10})!0.5!(\BAR{11})$) +(0,-.3*\yr) coordinate (A) ;
+\node[color=red,draw,ellipse,inner sep=1pt] at (A) {\cursive\bfseries\fontsize{9pt}{9pt}\selectfont thème2} ;
+
+\path ($(\BAR{20})!0.5!(\BAR{21})$) +(0,-.3*\yr) coordinate (A) ;
+\node[color=blue,draw,ellipse,inner sep=1pt] at (A) {\cursive\bfseries\fontsize{9pt}{9pt}\selectfont thème} ;
+
+\path ($(\BAR{32})!0.5!(\BAR{33})$) +(0,-.3*\yr) coordinate (A) ;
+\node[color=red,draw,ellipse,inner sep=1pt] at (A) {\cursive\bfseries\fontsize{9pt}{9pt}\selectfont thème2} ;
+
+\path ($(\BAR{2})!0.5!(\BAR{3})$) +(0,-.3*\yr) coordinate (A) ;
+\node[color=blue,draw,ellipse,inner sep=1pt] at (A) {\cursive\bfseries\fontsize{9pt}{9pt}\selectfont thème} ;
