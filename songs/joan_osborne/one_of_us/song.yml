@@ -1,6 +1,7 @@
 files:
   lilypond:
     - intro-rif.ly
+    - solo.ly
   tex: []
   mp3: []
 
@@ -67,7 +68,7 @@ structure:
       type: solo
       rows :
         - ' | E | Fs |x3'
-        - ' | B E | B Fs | B E | B Fs |x2'
+        - ' | Gsm E | B Fs | Gsm E | B Fs |x2'
         - ' | E | Fs |x3'
   - id: nc
     item: NewColumn
