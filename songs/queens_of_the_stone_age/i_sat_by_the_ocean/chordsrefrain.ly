@@ -6,19 +6,19 @@
 <<
   \new ChordNames {
     \chordmode {
-      e1 fis1 gis1 cis:m
-      ais:dim7 c:dim e
+      d1 e1 fis1 b:m
+      gis:dim7 ais:dim d
     }
   }
 
   \new FretBoards {
-    <e,\6 b,\5 e\4 gis\3 >1
-    <fis,\6 cis\5 fis\4 ais\3 >1
-    <gis,\6 dis\5 gis c'\3>1
-    <cis\5 gis\4 cis'\3 e'\2>1
-    <ais,\6 g\4 cis'\3 e'\2>1
-    <c\5 fis\4 c'\3 dis'\2>1
-    <b,\5 e\4 b\3 e'\2>
+    <d\4 a\3 d'\2 fis'\1>1
+    <e,\6 b,\5 e\4 gis\3>1
+    <fis,\6 cis\5 fis\4 ais\3>1
+    <b,\5 fis\4 b\3 d'\2>1
+    <gis,\6 f\4 b\3 d'\2>1
+    <ais,\5 e\4 ais\3 cis'\2>1
+    <a,\5 d\4 a\3 d'\2>
 
   }
 
