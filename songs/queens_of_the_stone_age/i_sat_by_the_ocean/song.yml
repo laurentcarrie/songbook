@@ -68,7 +68,7 @@ structure:
       section_body: null
       rows:
         - '| D | E | Fs | Fs |'
-        - '| Bm | Gs | Fs | D | ' 
+        - '| Bm | Gsdim | Fs | D | ' 
 
   - id: intro2-a
     item: !Ref
