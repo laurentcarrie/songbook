@@ -1,5 +1,6 @@
 files:
-  lilypond: []
+  lilypond:
+    - moonlight.ly
   tex: []
   mp3: []
 info:
@@ -7,4 +8,4 @@ info:
   author: Ludwig van Beethoven
   tempo: 54 # Adagio sostenuto - not in the pdf, typical performance tempo
   tags: []
-raw: moonlight_sonata.pdf
+structure: []

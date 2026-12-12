@@ -1,6 +1,10 @@
 sandbox/
 delivery/
 *.mp3
+# Audacity projects, saved to S3 with `make upload-aup3-prod`
+*.aup3
+*.aup3-wal
+*.aup3-shm
 .env
 # LilyPond artifacts from VSLilyPond's compile-on-save, written next to the
 # .ly sources. The real build outputs to sandbox/ and delivery/ instead.
