@@ -1,5 +1,6 @@
 files:
-  lilypond: []
+  lilypond:
+    - solo.ly
   tex: []
   mp3: []
 info:
@@ -7,4 +8,81 @@ info:
   author: The Beatles
   tempo: 124 # Deezer bpm
   tags: []
+structure:
+  - id: couplet_1
+    item: !Chords
+      title: couplet 1
+      type: couplet
+      section_body: null
+      rows:
+        - G | G | G | G
+        - G7 | G7 | Am | D
+  - id: refrain_1
+    item: !Chords
+      title: refrain 1
+      type: refrain
+      section_body: null
+      rows:
+        - Em | C | Em | F7M
+        - Em | D | G | G
+  - id: couplet_2
+    item: !Ref
+      title: couplet 2
+      section_body: null
+      type: null
+      link: couplet_1
+  - id: refrain_2
+    item: !Ref
+      title: refrain 2
+      section_body: null
+      type: null
+      link: refrain_1
+  - id: nc
+    item: NewColumn
+  - id: pont
+    item: !Chords
+      title: pont
+      type: pont
+      section_body: null
+      rows:
+        - C7 | C7 | C7 | D
+        - C7 | C7 | C7 | D
+        - D
+  - id: couplet_3
+    item: !Ref
+      title: couplet 3
+      section_body: null
+      type: null
+      link: couplet_1
+  - id: refrain_3
+    item: !Ref
+      title: refrain 3
+      section_body: null
+      type: null
+      link: refrain_1
+  - id: pont_2
+    item: !Ref
+      title: pont 2
+      section_body: null
+      type: null
+      link: pont
+  - id: couplet_4
+    item: !Ref
+      title: couplet 4
+      section_body: null
+      type: null
+      link: couplet_1
+  - id: refrain_4
+    item: !Ref
+      title: refrain 4
+      section_body: null
+      type: null
+      link: refrain_1
+  - id: outro
+    item: !Chords
+      title: outro (x3)
+      type: outro
+      section_body: null
+      rows:
+        - G | G
 raw: ticket-to-ride.pdf

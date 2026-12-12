@@ -1,0 +1,2 @@
+\path(\BAR{83}) ++(0,-2*\yr) coordinate (A) ;
+\node[anchor=west] at (A) {\color{red} un ton en dessous de l'original (Sol au lieu de La)} ;
