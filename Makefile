@@ -1,4 +1,4 @@
-.PHONY: all force help clean clean-songs watch fmt-ly song upload-prod upload-dev download-prod download-dev run-from-s3 prod dev sync-prod sync-dev fmt a b check-mp3 upload-prod-or-dev sync download reindex refresh-prod refresh-dev upload-mp3 upload-mp3-prod upload-mp3-dev dates upload-zip upload-gdrive upload-msb upload-tablet upload-prod-tarball prod-tarballs upload-prod-sources sanitize check-prod-mp3 download-prod-mp3 upload-prod-delivery update-build-image
+.PHONY: all force help clean clean-songs watch fmt-ly song upload-prod upload-dev download-prod download-dev run-from-s3 prod dev sync-prod sync-dev fmt a b check-mp3 upload-prod-or-dev sync download reindex refresh-prod refresh-dev upload-mp3 upload-mp3-prod upload-mp3-dev dates upload-zip upload-gdrive upload-msb upload-tablet upload-prod-tarball prod-tarballs upload-prod-sources sanitize check-prod-mp3 download-prod-mp3 upload-prod-delivery update-build-image upload-aup3 upload-aup3-prod upload-aup3-dev download-aup3 download-aup3-prod download-aup3-dev playalong
 .DEFAULT_GOAL := help
 
 -include .env
@@ -129,9 +129,9 @@ upload-prod: ## upload songs to S3 prod
 # mp3 are not in git (the CI checkout has none), so check-mp3 refuses it, rightly. Here the mp3 on S3 are left
 # alone (--exclude applies to the destination too, so --delete does not remove them); the rest is mirrored.
 # No delivery/ to upload: the band-songbook Lambda builds it from these sources.
-upload-prod-sources: ## upload songs (not the mp3), books and drums to S3 prod, deleting what is gone from git (CI)
+upload-prod-sources: ## upload songs (not the mp3 nor aup3), books and drums to S3 prod, deleting what is gone from git (CI)
 	@[ -n "$(BUCKET)" ] || { echo "BUCKET is not set (set it in .env)"; exit 1; }
-	aws s3 sync songs s3://$(BUCKET)/prod/songs --delete --exclude '*.mp3' --only-show-errors
+	aws s3 sync songs s3://$(BUCKET)/prod/songs --delete --exclude '*.mp3' --exclude '*.aup3' --only-show-errors
 	aws s3 sync $(booksdir) s3://$(BUCKET)/prod/books --delete --only-show-errors
 	aws s3 sync drums s3://$(BUCKET)/prod/drums --delete --only-show-errors
 
@@ -208,13 +208,47 @@ upload-mp3: ## upload only the mp3 under songs/ to S3, needs BPATH
 		echo "upload-mp3: no mp3 under songs/ - nothing to upload"; exit 1; \
 	fi; \
 	echo "uploading $$local_n mp3 to s3://$(BUCKET)/$(BPATH)/songs"; \
-	aws s3 sync songs s3://$(BUCKET)/$(BPATH)/songs --exclude '*' --include '*.mp3'
+	aws s3 sync songs s3://$(BUCKET)/$(BPATH)/songs --exclude '*' --include '*.mp3' --exclude '*playalong*'
 
 upload-mp3-prod: ## upload local mp3 to S3 prod
 	make BPATH=prod upload-mp3
 
 upload-mp3-dev: ## upload local mp3 to S3 dev
 	make BPATH=dev upload-mp3
+
+# Piano, bass and drums to play along with, as mp3 and Audacity project (scripts/playalong.py), e.g.
+#   make playalong song="one of us"              the whole song, from song.yml
+#   make playalong song="one of us" ly=solo.ly   the chords of that file only
+# AUP=0: the mp3 only. FORCE=1: replace an existing .aup3.
+playalong: ## make a play-along, song=<fuzzy match or dir> [ly=<file.ly>] [AUP=0] [FORCE=1]
+	@[ -n "$(song)" ] || { echo 'playalong: pass song="..."'; exit 1; }
+	python3 scripts/playalong.py "$(song)" $(if $(ly),--ly "$(ly)") $(if $(filter 0,$(AUP)),--no-aup) $(if $(filter 1,$(FORCE)),--force)
+
+upload-aup3: ## upload only the Audacity projects (.aup3) under songs/ to S3, needs BPATH; close them in Audacity first
+	@[ -n "$(BUCKET)" ] || { echo "upload-aup3: BUCKET is not set (set it in .env)"; exit 1; }
+	@[ -n "$(BPATH)" ] || { echo "upload-aup3: BPATH is not set (pass BPATH=prod or BPATH=dev)"; exit 1; }
+	@open=$$(find songs -name '*.aup3-wal'); \
+	if [ -n "$$open" ]; then \
+		echo "upload-aup3: project still open in Audacity (or not closed cleanly):"; echo "$$open"; exit 1; \
+	fi
+	aws s3 sync songs s3://$(BUCKET)/$(BPATH)/songs --exclude '*' --include '*.aup3' --exclude '*playalong*'
+
+upload-aup3-prod: ## upload local .aup3 to S3 prod
+	$(MAKE) BPATH=prod upload-aup3
+
+upload-aup3-dev: ## upload local .aup3 to S3 dev
+	$(MAKE) BPATH=dev upload-aup3
+
+download-aup3: ## download only the .aup3 from S3 into songs/, needs BPATH
+	@[ -n "$(BUCKET)" ] || { echo "download-aup3: BUCKET is not set (set it in .env)"; exit 1; }
+	@[ -n "$(BPATH)" ] || { echo "download-aup3: BPATH is not set (pass BPATH=prod or BPATH=dev)"; exit 1; }
+	aws s3 sync s3://$(BUCKET)/$(BPATH)/songs songs --exclude '*' --include '*.aup3'
+
+download-aup3-prod: ## download .aup3 from S3 prod
+	$(MAKE) BPATH=prod download-aup3
+
+download-aup3-dev: ## download .aup3 from S3 dev
+	$(MAKE) BPATH=dev download-aup3
 
 sync: ## upload songs and books to S3
 	aws s3 sync songs s3://$(BUCKET)/$(BPATH)/songs

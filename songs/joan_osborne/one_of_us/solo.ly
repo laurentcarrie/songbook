@@ -38,7 +38,7 @@ melody = {
   %% mesure 77
   cis'8\3 cis'8\3 cis'8.\3 cis'16\3 cis'16\3\glissando b16\3 b8\3 b8\3 <cis'\2 a\3 e\4>8 |
   %% mesure 78
-  \tempo 4=60 <a\3 a\4>8. a16\3 a16\4 gis16\4 <a\3 fis\4>16( e16\4) fis16\4\^ gis16\4 e8\4 <fis'\1 e'\2 b\3>8 b16\3 a16\3 |
+  <a\3 a\4>8. a16\3 a16\4 gis16\4 <a\3 fis\4>16( e16\4) fis16\4\^ gis16\4 e8\4 <fis'\1 e'\2 b\3>8 b16\3 a16\3 |
   %% mesure 79
   fis8\4 fis'16\1 fis'16\1 a8\3 <cis''\2 b'\3>8 <fis''\1 cis'\2 a\3>8 <cis''\2 a\3>16 <fis'\1 cis'\2>16 <cis'\2 a\3>8 \songTempo b16\3\^ cis'16\3 |
   %% mesure 80
