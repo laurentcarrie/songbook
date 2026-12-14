@@ -7,7 +7,7 @@ info:
   title: "Ticket to Ride"
   author: The Beatles
   tempo: 124 # Deezer bpm
-  tags: []
+  tags: [sel]
 structure:
   - id: couplet_1
     item: !Chords
