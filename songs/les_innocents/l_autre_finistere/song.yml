@@ -20,7 +20,7 @@ info:
   external_id: !Deezer "355615171"
   tempo: 80
   time_signature: null
-  tags: ['move-the-line']
+  tags: ['move-the-line', sel]
 
 meta:
   date: "2026-11-11"
