@@ -4,6 +4,8 @@ files:
     - solo.ly
   tex: []
   mp3: []
+  verbatim-mp3:
+    - solo-playalong.mp3
 
   has_clicks: true
   has_mp3: true

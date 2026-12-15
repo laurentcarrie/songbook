@@ -208,7 +208,7 @@ upload-mp3: ## upload only the mp3 under songs/ to S3, needs BPATH
 		echo "upload-mp3: no mp3 under songs/ - nothing to upload"; exit 1; \
 	fi; \
 	echo "uploading $$local_n mp3 to s3://$(BUCKET)/$(BPATH)/songs"; \
-	aws s3 sync songs s3://$(BUCKET)/$(BPATH)/songs --exclude '*' --include '*.mp3' --exclude '*playalong*'
+	aws s3 sync songs s3://$(BUCKET)/$(BPATH)/songs --exclude '*' --include '*.mp3'
 
 upload-mp3-prod: ## upload local mp3 to S3 prod
 	make BPATH=prod upload-mp3
