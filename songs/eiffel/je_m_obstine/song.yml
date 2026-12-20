@@ -1,5 +1,7 @@
 files:
-  lilypond: []
+  lilypond:
+    - accordscouplet.ly
+    - accordsrefrain.ly
   tex: []
   mp3: []
   has_clicks: false

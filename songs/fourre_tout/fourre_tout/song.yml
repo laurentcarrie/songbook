@@ -1,0 +1,18 @@
+files:
+  lilypond:
+    - kenny-burrel.ly
+  tex: []
+  mp3: []
+info:
+  title: Fourre-tout
+  author: Fourre-tout
+  tempo: 60
+  time_signature: null
+  tags: []
+structure:
+  - id: vide
+    item: !Chords
+      title: vide
+      type: intro
+      section_body: null
+      rows: []
