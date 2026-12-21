@@ -39,8 +39,7 @@ structure:
       type: refrain
       section_body: null
       rows:
-        - Dm C7 | F Bf6 | F Dm | F Am/E Dm Dm7/C
-        - G7 Asus4
+        - Dm C7 | F Bf6 | F Am/E Dm Dm7/C | G7 Asus4
   - id: refrain2
     item: !Ref
       title: refrain 2
