@@ -9,9 +9,20 @@
 %% band-songbook next to the .ly. It is missing when a file is compiled
 %% straight from songs/ in the editor, hence the guard and the fallback tempo
 %% (editor-only: a build always uses the real tempo from song.yml).
+#(use-modules (ice-9 rdelim) (ice-9 regex))
+#(define (songbook-yml-tempo)
+   (if (file-exists? "song.yml")
+       (call-with-input-file "song.yml"
+         (lambda (port)
+           (let loop ((line (read-line port)))
+             (cond ((eof-object? line) 100)
+                   ((string-match "^ *tempo: *([0-9]+)" line)
+                    => (lambda (m) (string->number (match:substring m 1))))
+                   (else (loop (read-line port)))))))
+       100))
 #(if (ly:find-file "macros.ly")
      (ly:parser-include-string "\\include \"macros.ly\"")
-     (ly:parser-define! 'songtempo 100))
+     (ly:parser-define! 'songtempo (songbook-yml-tempo)))
 
 %% Shared definitions only - no \header and no \score, so this file can be
 %% included without adding pages or a second midi file to the build.
