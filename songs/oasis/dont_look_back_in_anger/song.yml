@@ -45,6 +45,13 @@ structure:
       section_body: ''
       rows:
         - C G6/B | Am E | F7Msus2/C G | C C Am G | x2
+  - id: pont1
+    item: !Chords
+      title: pont
+      type: pont
+      section_body: ''
+      rows:
+        - Am E | F7Msus2 G | C C Am G
   - id: couplet2
     item: !Ref
       title: couplet 2
@@ -62,6 +69,18 @@ structure:
       title: refrain 2
       section_body: null
       type: refrain
+      link: refrain1
+  - id: solo1
+    item: !Ref
+      title: solo (cf. pré refrain)
+      section_body: null
+      type: solo
+      link: prerefrain1
+  - id: solo2
+    item: !Ref
+      title: solo (cf. refrain)
+      section_body: null
+      type: solo
       link: refrain1
   - id: refrain3
     item: !Ref
