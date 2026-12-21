@@ -1,0 +1,4 @@
+% diagramme a droite de la colonne la plus large, pour ne pas recouvrir la grille
+\node[anchor=west] at ($(SECTION_intro) + (4.5*\xr,-0.2*\yr)$) { \songly{accordsf7m} } ;
+\node[anchor=west] at ($(SECTION_intro |- SECTION_couplet1) + (2.6*\xr,-0.4*\yr)$) { \songly{accordscouplet} } ;
+\node[anchor=west] at ($(SECTION_intro |- SECTION_prerefrain1) + (2.6*\xr,-0.4*\yr)$) { \songly{accordsprerefrain} } ;

@@ -1,0 +1,77 @@
+files:
+  lilypond:
+    - accordsf7m.ly
+    - accordscouplet.ly
+    - accordsprerefrain.ly
+  tex: []
+  mp3: []
+  has_clicks: false
+  has_mp3: true
+info:
+  title: Don't Look Back In Anger
+  author: Oasis
+  external_id: !Deezer "985745712"
+  tempo: 82
+  time_signature: null
+  tags: []
+structure:
+  - id: intro
+    item: !Chords
+      title: intro
+      type: intro
+      section_body: ''
+      rows:
+        - C | F7M/C | x2
+  - id: couplet1
+    item: !Chords
+      title: couplet 1
+      type: couplet
+      section_body: ''
+      rows:
+        - C G6/B | Am E | F7Msus2/C G | C C Am G | x2
+  - id: prerefrain1
+    item: !Chords
+      title: pré refrain 1
+      type: prerefrain
+      section_body: ''
+      rows:
+        - F Fm | C | x3
+        - G | E7/Gs | Am G | F7Msus2/C
+        - G | G7
+  - id: refrain1
+    item: !Chords
+      title: refrain 1
+      type: refrain
+      section_body: ''
+      rows:
+        - C G6/B | Am E | F7Msus2/C G | C C Am G | x2
+  - id: couplet2
+    item: !Ref
+      title: couplet 2
+      section_body: null
+      type: couplet
+      link: couplet1
+  - id: prerefrain2
+    item: !Ref
+      title: pré refrain 2
+      section_body: null
+      type: prerefrain
+      link: prerefrain1
+  - id: refrain2
+    item: !Ref
+      title: refrain 2
+      section_body: null
+      type: refrain
+      link: refrain1
+  - id: refrain3
+    item: !Ref
+      title: refrain 3
+      section_body: null
+      type: refrain
+      link: refrain1
+  - id: refrain4
+    item: !Ref
+      title: refrain 4
+      section_body: null
+      type: refrain
+      link: refrain1
