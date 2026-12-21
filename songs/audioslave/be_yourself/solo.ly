@@ -11,9 +11,20 @@ nbbars = 16
 
 \include "../../songbook.ily"
 
+#(use-modules (ice-9 rdelim) (ice-9 regex))
+#(define (songbook-yml-tempo)
+   (if (file-exists? "song.yml")
+       (call-with-input-file "song.yml"
+         (lambda (port)
+           (let loop ((line (read-line port)))
+             (cond ((eof-object? line) 100)
+                   ((string-match "^ *tempo: *([0-9]+)" line)
+                    => (lambda (m) (string->number (match:substring m 1))))
+                   (else (loop (read-line port)))))))
+       100))
 #(if (file-exists? "macros.ly")
      (ly:parser-include-string "\\include \"macros.ly\"")
-     (ly:parser-define! 'songtempo 116))
+     (ly:parser-define! 'songtempo (songbook-yml-tempo)))
 
 songTempo = { \tempo 4 = \songtempo }
 

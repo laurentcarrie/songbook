@@ -1,9 +1,21 @@
-\include "macros.ly"
 \version "2.24.0"
 
 %% Transcribed from moonlight_sonata.pdf (arr. Robert Tarchara / Tariq Harb).
 
-#(if (not (defined? 'songtempo)) (ly:parser-define! 'songtempo 54))
+#(use-modules (ice-9 rdelim) (ice-9 regex))
+#(define (songbook-yml-tempo)
+   (if (file-exists? "song.yml")
+       (call-with-input-file "song.yml"
+         (lambda (port)
+           (let loop ((line (read-line port)))
+             (cond ((eof-object? line) 100)
+                   ((string-match "^ *tempo: *([0-9]+)" line)
+                    => (lambda (m) (string->number (match:substring m 1))))
+                   (else (loop (read-line port)))))))
+       100))
+#(if (file-exists? "macros.ly")
+     (ly:parser-include-string "\\include \"macros.ly\"")
+     (ly:parser-define! 'songtempo (songbook-yml-tempo)))
 
 \header {
   title = "Moonlight Sonata, 1st mvt."
