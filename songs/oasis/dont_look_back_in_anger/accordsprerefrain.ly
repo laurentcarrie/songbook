@@ -6,5 +6,5 @@
   \hspace #2
   \center-column { \override #'(font-name . "songbook") \fontsize #2 \concat { "E" \raise #0.8 \fontsize #-3 "7" "/G#" } \fret-diagram-terse "4;x;o;4;o;o;" }
   \hspace #2
-  \center-column { \override #'(font-name . "songbook") \fontsize #2 \concat { "G" \raise #0.8 \fontsize #-3 "7" } \fret-diagram-terse "3;2;3;o;3;x;" }
+  \center-column { \override #'(font-name . "songbook") \fontsize #2 \concat { "G" \raise #0.8 \fontsize #-3 "7" } \fret-diagram-terse "3;x;3;o;3;x;" }
 }
