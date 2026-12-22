@@ -92,3 +92,6 @@ structure:
       type: outro
       rows:
         - '| G HRest |'
+
+meta:
+  date: "2026-12-21"

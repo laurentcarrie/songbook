@@ -294,34 +294,8 @@ download: ## download prod data from S3
 download-prod: ## download prod data from S3
 	make BPATH=prod download
 
-dates: ## set meta.date in every song.yml from the song's last git commit
-	@n=0; \
-	for f in $$(find songs -name song.yml | sort); do \
-		d=$$(dirname "$$f"); \
-		gd=$$(git log -1 --format=%ad --date=short -- "$$d"); \
-		if [ -z "$$gd" ]; then \
-			echo "skip    $$d (not committed yet)"; continue; \
-		fi; \
-		dirty=""; \
-		if ! git diff --quiet -- "$$d" || [ -n "$$(git ls-files --others --exclude-standard -- "$$d")" ]; then \
-			dirty=" (uncommitted changes - $$gd is the last commit)"; \
-		fi; \
-		cur=$$(sed -n 's/^  date: *"\?\([0-9-]*\)"\?.*/\1/p' "$$f" | head -1); \
-		if [ "$$cur" = "$$gd" ]; then \
-			[ -n "$$dirty" ] && echo "ok      $$d$$dirty"; \
-			continue; \
-		fi; \
-		if grep -q '^  date:' "$$f"; then \
-			sed -i "s|^  date: .*|  date: \"$$gd\"|" "$$f"; \
-		elif grep -q '^meta:' "$$f"; then \
-			sed -i "/^meta:/a\\  date: \"$$gd\"" "$$f"; \
-		else \
-			printf '\nmeta:\n  date: "%s"\n' "$$gd" >> "$$f"; \
-		fi; \
-		echo "update  $$d  $$cur -> $$gd$$dirty"; \
-		n=$$((n+1)); \
-	done; \
-	echo "$$n song.yml updated"
+dates: ## set meta.date in every song.yml (last real change of the song); exit 1 if one changed - run it before the commit
+	@python3 -I scripts/song-dates.py
 
 fmt-ly: ## reindent every .ly and .ily under songs/ with python-ly
 	@ly=$${LY:-ly}; \

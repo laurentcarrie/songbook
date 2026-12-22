@@ -16,3 +16,6 @@ structure:
       type: intro
       section_body: null
       rows: []
+
+meta:
+  date: "2026-12-21"

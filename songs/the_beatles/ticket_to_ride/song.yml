@@ -86,3 +86,6 @@ structure:
       rows:
         - G | G
 raw: ticket-to-ride.pdf
+
+meta:
+  date: "2026-12-21"
