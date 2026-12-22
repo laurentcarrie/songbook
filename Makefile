@@ -311,7 +311,13 @@ dates: ## set meta.date in every song.yml from the song's last git commit
 			[ -n "$$dirty" ] && echo "ok      $$d$$dirty"; \
 			continue; \
 		fi; \
-		sed -i "s|^  date: .*|  date: \"$$gd\"|" "$$f"; \
+		if grep -q '^  date:' "$$f"; then \
+			sed -i "s|^  date: .*|  date: \"$$gd\"|" "$$f"; \
+		elif grep -q '^meta:' "$$f"; then \
+			sed -i "/^meta:/a\\  date: \"$$gd\"" "$$f"; \
+		else \
+			printf '\nmeta:\n  date: "%s"\n' "$$gd" >> "$$f"; \
+		fi; \
 		echo "update  $$d  $$cur -> $$gd$$dirty"; \
 		n=$$((n+1)); \
 	done; \
