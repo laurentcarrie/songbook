@@ -74,8 +74,9 @@ jobs:
       - name: Download the mp3 from the prod bucket
         run: make download-prod-mp3
 
-      # The date of the footer ("derniere modif le") is the last commit of the song: not committed, only for this build.
-      - name: Set the song dates from git
+      # The date of the footer ("derniere modif le") is meta.date of the song.yml: it must be up to date in the commit.
+      # `make dates` fails when one is not: run it before the commit and commit the result.
+      - name: Check the song dates
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           make dates
