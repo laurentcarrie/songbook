@@ -40,6 +40,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # the whole history: `make dates` reads the last commit of every song
+          fetch-depth: 0
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -70,6 +73,12 @@ jobs:
       # The audio the build needs (delivery/mp3, the clicks, the mp3 renders): checked above, uploaded by hand.
       - name: Download the mp3 from the prod bucket
         run: make download-prod-mp3
+
+      # The date of the footer ("derniere modif le") is the last commit of the song: not committed, only for this build.
+      - name: Set the song dates from git
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          make dates
 
       - name: Build all the songs and books
         run: |
