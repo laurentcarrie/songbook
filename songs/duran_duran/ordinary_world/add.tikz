@@ -1,0 +1,5 @@
+% Comment next to bars 5-8 of the intro.
+\node[anchor=west,text=red,font=\large\itshape] at ($(\BAR{8}) + (0.5*\xr cm + 0.2cm,0)$) {thème à partir de la 5ème mesure} ;
+
+% Comment next to couplet 1, after the repeat sign.
+\node[anchor=west,text=red,font=\large\itshape] at ($(\BAR{12}) + (0.5*\xr cm + 0.8cm,0)$) {C\#- sur le ``et'' du 4 en levée, puis sur le 2} ;

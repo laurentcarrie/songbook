@@ -1,0 +1,102 @@
+files:
+  has_mp3: true
+  lilypond: []
+  tex: []
+  mp3: []
+info:
+  title: Ordinary World
+  author: Duran Duran
+  external_id: !Deezer "3166602"
+  tempo: 70
+  time_signature: null
+  tags: []
+structure:
+  - id: intro
+    item: !Chords
+      title: intro
+      type: intro
+      section_body: null
+      rows:
+        - B | F#m | D A | E
+        - B | F#m | D A | C6
+  - id: couplet1
+    item: !Chords
+      title: couplet 1
+      type: couplet
+      section_body: null
+      rows:
+        - C#m | E F# | C#m | E F# | x2
+  - id: prerefrain1
+    item: !Chords
+      title: pre-refrain 1
+      type: prerefrain
+      section_body: null
+      rows:
+        - C#m | G#m | Eb | E
+  - id: refrain1
+    item: !Chords
+      title: refrain 1
+      type: refrain
+      section_body: null
+      rows:
+        - B | F#m | D A | E
+        - B | F#m | D A | C6
+  - id: interlude1
+    item: !Chords
+      title: interlude
+      type: interlude
+      section_body: null
+      rows:
+        - C#m7 | C#m7
+  - id: couplet2
+    item: !Ref
+      title: couplet 2
+      section_body: null
+      type: couplet
+      link: couplet1
+  - id: prerefrain2
+    item: !Ref
+      title: pre-refrain 2
+      section_body: null
+      type: prerefrain
+      link: prerefrain1
+  - id: refrain2
+    item: !Ref
+      title: refrain 2
+      section_body: null
+      type: refrain
+      link: refrain1
+  - id: solo1
+    item: !Chords
+      title: solo
+      type: solo
+      section_body: null
+      rows:
+        - A
+  - id: couplet3
+    item: !Ref
+      title: couplet 3
+      section_body: null
+      type: couplet
+      link: couplet1
+  - id: solo2
+    item: !Ref
+      title: solo 2
+      section_body: null
+      type: solo
+      link: solo1
+  - id: refrain3
+    item: !Ref
+      title: refrain 3
+      section_body: null
+      type: refrain
+      link: refrain1
+  - id: outro
+    item: !Chords
+      title: outro
+      type: outro
+      section_body: null
+      rows:
+        - A
+meta:
+  date: "2026-12-26"
