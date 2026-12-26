@@ -167,7 +167,7 @@ upload-prod-delivery: ## mirror delivery/ to the prod bucket, deleting what is n
 # s3://$(BUCKET)/prod/delivery-<part>.tar.gz, for part in pdf, mp3, mp3-renders.
 # The tarballs are deterministic (sorted members, fixed mtime/owner/mode, no gzip name/timestamp): same content =>
 # same bytes => same S3 ETag, so the app does not see them as modified, whoever builds them (umask included).
-# The pdf tarball also holds delivery/raw, delivery/pdfcellpositions and delivery/world.yml.
+# The pdf tarball also holds delivery/raw, delivery/pdfcellpositions, delivery/world.yml and delivery/clicks.
 # Needs BUCKET (from .env) and AWS credentials (AWS_PROFILE).
 tarball_parts := pdf mp3 mp3-renders
 upload-prod-tarball: all prod-tarballs ## build all songs, make 3 tar.gz (pdf, mp3, mp3-renders) of the delivery and upload them to the prod bucket
@@ -177,13 +177,13 @@ upload-prod-tarball: all prod-tarballs ## build all songs, make 3 tar.gz (pdf, m
 prod-tarballs: ## make the 3 tar.gz of the existing delivery/ and upload them to the prod bucket (no build)
 	@[ -n "$(BUCKET)" ] || { echo "BUCKET is not set (set it in .env)"; exit 1; }
 	@for part in $(tarball_parts); do \
-		dirs="$$part"; [ "$$part" = pdf ] && dirs="pdf raw pdfcellpositions world.yml"; \
+		dirs="$$part"; [ "$$part" = pdf ] && dirs="pdf raw pdfcellpositions world.yml clicks"; \
 		for d in $$dirs; do \
 			[ -e "$(delivery)/$$d" ] || { echo "$(delivery)/$$d does not exist"; exit 1; }; \
 		done; \
 	done
 	@for part in $(tarball_parts); do \
-		dirs="$$part"; [ "$$part" = pdf ] && dirs="pdf raw pdfcellpositions world.yml"; \
+		dirs="$$part"; [ "$$part" = pdf ] && dirs="pdf raw pdfcellpositions world.yml clicks"; \
 		paths=""; for d in $$dirs; do paths="$$paths $(delivery)/$$d"; done; \
 		echo "delivery-$$part.tar.gz:$$paths"; \
 		rm -f delivery-$$part.tar delivery-$$part.tar.gz; \
