@@ -30,7 +30,7 @@ jobs:
     # image: band-songbook, texlive, lilypond, fluidsynth, ffmpeg, the chord fonts, aws, cargo, make.
     container:
       # Pinned to the songbook-lambda commit that built the image (tag = that sha); bump it to take a new image.
-      image: ghcr.io/laurentcarrie/songbook-build:02687a94b6e95c3a06b40e1d79532cb37ab6dcd5
+      image: ghcr.io/laurentcarrie/songbook-build:240c6e05c54cc233200c0fd882322d4221bf0149
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
