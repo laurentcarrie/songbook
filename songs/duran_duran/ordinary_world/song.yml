@@ -1,15 +1,18 @@
 files:
+  has_clicks: true
   has_mp3: true
-  lilypond: []
+  lilypond:
+    - solo.ly
   tex: []
-  mp3: []
+  mp3:
+    - solo.mp3
 info:
   title: Ordinary World
   author: Duran Duran
   external_id: !Deezer "3166602"
   tempo: 70
   time_signature: null
-  tags: []
+  tags: [neosonics]
 structure:
   - id: intro
     item: !Chords
@@ -61,18 +64,18 @@ structure:
       type: prerefrain
       link: prerefrain1
   - id: refrain2
-    item: !Ref
-      title: refrain 2
-      section_body: null
-      type: refrain
-      link: refrain1
-  - id: solo1
     item: !Chords
-      title: solo
-      type: solo
+      title: refrain 2
+      type: refrainb
       section_body: null
       rows:
-        - A
+        - B | F#m | D A | E | x2
+  - id: solo1
+    item: !Ref
+      title: solo
+      section_body: null
+      type: solo
+      link: refrain2
   - id: couplet3
     item: !Ref
       title: couplet 3
@@ -84,19 +87,18 @@ structure:
       title: solo 2
       section_body: null
       type: solo
-      link: solo1
+      link: refrain2
   - id: refrain3
     item: !Ref
       title: refrain 3
       section_body: null
-      type: refrain
-      link: refrain1
+      type: refrainb
+      link: refrain2
   - id: outro
-    item: !Chords
+    item: !Ref
       title: outro
-      type: outro
       section_body: null
-      rows:
-        - A
+      type: outro
+      link: refrain2
 meta:
   date: "2026-12-26"

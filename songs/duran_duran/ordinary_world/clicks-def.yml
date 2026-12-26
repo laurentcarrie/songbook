@@ -1,0 +1,53 @@
+clicks:
+- section_id: intro
+  beat_in_bar_number: 1
+  time: "00:01.47"
+  description: intro
+- section_id: couplet1
+  beat_in_bar_number: 1
+  time: "00:28.93"
+  description: couplet 1
+- section_id: prerefrain1
+  beat_in_bar_number: 1
+  time: "00:56.36"
+  description: pre-refrain 1
+- section_id: refrain1
+  beat_in_bar_number: 1
+  time: "01:10.07"
+  description: refrain 1
+- section_id: interlude1
+  beat_in_bar_number: 1
+  time: "01:37.50"
+  description: interlude
+- section_id: couplet2
+  beat_in_bar_number: 1
+  time: "01:44.36"
+  description: couplet 2
+- section_id: prerefrain2
+  beat_in_bar_number: 1
+  time: "02:11.79"
+  description: pre-refrain 2
+- section_id: refrain2
+  beat_in_bar_number: 1
+  time: "02:25.50"
+  description: refrain 2
+- section_id: solo1
+  beat_in_bar_number: 1
+  time: "02:52.93"
+  description: solo
+- section_id: couplet3
+  beat_in_bar_number: 1
+  time: "03:20.36"
+  description: couplet 3
+- section_id: solo2
+  beat_in_bar_number: 1
+  time: "03:47.79"
+  description: solo 2
+- section_id: refrain3
+  beat_in_bar_number: 1
+  time: "04:15.21"
+  description: refrain 3
+- section_id: outro
+  beat_in_bar_number: 1
+  time: "04:42.64"
+  description: outro
