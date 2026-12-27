@@ -76,7 +76,7 @@ structure:
       type: interlude
       section_body: null
       rows:
-        - C | Am | F7M | Am
+        - C | Am | C | Am
         - C | G | G | F7M
         - F7M
   - id: refrain4
