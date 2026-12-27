@@ -1,0 +1,61 @@
+clicks:
+- section_id: intro
+  beat_in_bar_number: 1
+  time: "00:03.25"
+  description: intro
+- section_id: couplet1
+  beat_in_bar_number: 1
+  time: "00:13.83"
+  description: couplet 1
+- section_id: refrain1
+  beat_in_bar_number: 1
+  time: "00:35.00"
+  description: refrain 1
+- section_id: pont1
+  beat_in_bar_number: 1
+  time: "00:56.17"
+  description: pont 1
+- section_id: couplet2
+  beat_in_bar_number: 1
+  time: "01:06.76"
+  description: couplet 2
+- section_id: refrain2
+  beat_in_bar_number: 1
+  time: "01:27.93"
+  description: refrain 2
+- section_id: pont2
+  beat_in_bar_number: 1
+  time: "01:49.09"
+  description: pont 2
+- section_id: couplet3
+  beat_in_bar_number: 1
+  time: "01:59.68"
+  description: couplet 3
+- section_id: refrain3
+  beat_in_bar_number: 1
+  time: "02:20.85"
+  description: refrain 3
+- section_id: interlude
+  beat_in_bar_number: 1
+  time: "02:42.01"
+  description: interlude
+- section_id: refrain4
+  beat_in_bar_number: 1
+  time: "03:05.83"
+  description: refrain 4
+- section_id: refrain5
+  beat_in_bar_number: 1
+  time: "03:27.00"
+  description: refrain 5
+- section_id: outro1
+  beat_in_bar_number: 1
+  time: "03:48.17"
+  description: outro 1
+- section_id: outro2
+  beat_in_bar_number: 1
+  time: "04:09.34"
+  description: outro 2
+- bar_number: 102
+  beat_in_bar_number: 1
+  time: "04:30.50"
+  description: fin
