@@ -2,7 +2,8 @@ files:
   lilypond:
     - solo.ly
   tex: []
-  mp3: []
+  mp3:
+    - solo.mp3
   has_mp3: true
   has_clicks: true
 info:
