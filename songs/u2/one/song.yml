@@ -10,7 +10,7 @@ info:
   external_id: !Deezer "14343282"
   tempo: 91
   time_signature: null
-  tags: []
+  tags: [neosonics]
 structure:
   - id: intro
     item: !Chords
@@ -105,4 +105,4 @@ structure:
       type: outro
       link: outro1
 meta:
-  date: "2026-12-27"
+  date: "2026-12-28"
