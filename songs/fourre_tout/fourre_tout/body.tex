@@ -2,15 +2,52 @@
 % Ajouter les fichiers .ly dans song.yml (files.lilypond), puis ici :
 %   \songly{nom_du_fichier}
 % suivi d'un commentaire en texte libre.
+% Sous chaque \section*, ajouter \addcontentsline{toc}{section}{...} (table des matières).
 
 \setbox0=\vbox{\input{song.tikz}}% le tikz est requis pour que le build réussisse ; on le jette
 
-\noindent Morceaux en vrac.
+\begin{center}
+\Huge\bfseries Morceaux en vrac
+\end{center}
+\bigskip
+
+\renewcommand{\contentsname}{Table des matières}
+\tableofcontents
 
 \newpage
 
 \section*{Midnight Blue / Kenny Burrel}
+\addcontentsline{toc}{section}{Midnight Blue / Kenny Burrel}
 
 \href{https://www.facebook.com/reel/4514834465503666}{https://www.facebook.com/reel/4514834465503666}
 
 \songly{kenny-burrel}
+
+\newpage
+
+\section*{Chuck E.'s in Love / Rickie Lee Jones}
+\addcontentsline{toc}{section}{Chuck E.'s in Love / Rickie Lee Jones}
+
+\songly{chuck-e}
+
+\newpage
+
+\section*{Do It Again / Steely Dan}
+\addcontentsline{toc}{section}{Do It Again / Steely Dan}
+
+Capo case 3.
+
+\songly{do-it-again}
+
+\medskip
+\noindent
+\songly{do-it-again-accords}
+
+\newpage
+
+\section*{Badinerie / J.S. Bach}
+\addcontentsline{toc}{section}{Badinerie / J.S. Bach}
+
+Suite orchestrale n\textsuperscript{o}\,2 en si mineur, BWV 1067.
+
+\songly{badinerie}
