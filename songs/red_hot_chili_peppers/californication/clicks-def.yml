@@ -1,0 +1,89 @@
+clicks:
+- section_id: intro
+  beat_in_bar_number: 1
+  time: "00:00.14"
+  description: intro
+- bar_number: 5
+  beat_in_bar_number: 1
+  time: "00:10.47"
+  description: intro, mesure 5
+- section_id: couplet1
+  beat_in_bar_number: 1
+  time: "00:20.49"
+  description: couplet 1
+- section_id: interlude1
+  beat_in_bar_number: 1
+  time: "00:35.67"
+  description: interlude 1
+- section_id: couplet2
+  beat_in_bar_number: 1
+  time: "00:45.64"
+  description: couplet 2
+- section_id: interlude2
+  beat_in_bar_number: 1
+  time: "01:00.67"
+  description: interlude 2
+- section_id: prerefrain1
+  beat_in_bar_number: 1
+  time: "01:10.62"
+  description: pré refrain 1
+- section_id: refrain1
+  beat_in_bar_number: 1
+  time: "01:30.33"
+  description: refrain 1
+- section_id: interlude3
+  beat_in_bar_number: 1
+  time: "01:50.25"
+  description: interlude 3
+- section_id: couplet3
+  beat_in_bar_number: 1
+  time: "02:00.17"
+  description: couplet 3
+- section_id: interlude4
+  beat_in_bar_number: 1
+  time: "02:15.12"
+  description: interlude 4
+- section_id: couplet4
+  beat_in_bar_number: 1
+  time: "02:25.01"
+  description: couplet 4
+- section_id: interlude5
+  beat_in_bar_number: 1
+  time: "02:39.93"
+  description: interlude 5
+- section_id: prerefrain2
+  beat_in_bar_number: 1
+  time: "02:49.85"
+  description: pré refrain 2
+- section_id: refrain2
+  beat_in_bar_number: 1
+  time: "03:09.54"
+  description: refrain 2
+- section_id: solo
+  beat_in_bar_number: 1
+  time: "03:29.44"
+  description: solo
+- section_id: interlude6
+  beat_in_bar_number: 1
+  time: "04:08.78"
+  description: interlude 6
+- section_id: couplet5
+  beat_in_bar_number: 1
+  time: "04:18.80"
+  description: couplet 5
+- section_id: interlude7
+  beat_in_bar_number: 1
+  time: "04:33.64"
+  description: interlude 7
+- section_id: prerefrain3
+  beat_in_bar_number: 1
+  time: "04:43.44"
+  description: pré refrain 3
+- section_id: refrain3
+  beat_in_bar_number: 1
+  time: "05:02.90"
+  description: refrain 3
+- bar_number: 131
+  beat_in_bar_number: 1
+  time: "05:22.64"
+  description: fin

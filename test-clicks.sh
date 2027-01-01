@@ -4,11 +4,10 @@ set -e
 SONG_DIR=${1:?Usage: $0 <song-dir>}
 
 python3 -c "
-import yaml, numpy as np
-from scipy.io import wavfile
+import wave, yaml, numpy as np
 
 with open('${SONG_DIR}/clicks.yml') as f:
-    ticks = yaml.safe_load(f)['ticks']
+    ticks = yaml.safe_load(f)['clicks']
 
 sr = 44100
 dur = ticks[-1] + 1.0
@@ -19,7 +18,9 @@ for tick in ticks:
     idx = int(tick * sr)
     end = min(idx + len(click), len(samples))
     samples[idx:end] += click[:end - idx]
-wavfile.write('/tmp/ticks.wav', sr, (np.clip(samples, -1, 1) * 32767).astype(np.int16))
+with wave.open('/tmp/ticks.wav', 'wb') as out:
+    out.setparams((1, 2, sr, 0, 'NONE', 'NONE'))
+    out.writeframes((np.clip(samples, -1, 1) * 32767).astype('<i2').tobytes())
 "
 
 ffmpeg -y -i /tmp/ticks.wav /tmp/ticks.mp3 2>/dev/null
