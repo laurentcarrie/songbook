@@ -9,6 +9,7 @@ files:
     - band-on-the-run.ly
     - octopus-s-garden.ly
     - can-t-find-my-way-home.ly
+    - ramble-on.ly
   tex: []
   mp3: []
 info:
@@ -26,4 +27,4 @@ structure:
       rows: []
 
 meta:
-  date: "2026-12-29"
+  date: "2027-01-01"

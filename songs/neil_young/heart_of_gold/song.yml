@@ -1,0 +1,89 @@
+files:
+  has_clicks: false
+  has_mp3: false
+  lilypond: []
+  tex: []
+  mp3: []
+info:
+  title: Heart of Gold
+  author: Neil Young
+  external_id: !Deezer "726546"
+  tempo: 86
+  time_signature: null
+  tags: []
+structure:
+  - id: intro
+    item: !Chords
+      title: intro
+      type: intro
+      section_body: null
+      rows:
+        - Em7 | D Em7 | x2
+  - id: harmonica1
+    item: !Chords
+      title: harmonica 1
+      type: solo
+      section_body: null
+      rows:
+        - Em C | D G | x3
+  - id: riff1
+    item: !Chords
+      title: riff 1
+      type: riff
+      section_body: null
+      rows:
+        - Em7 | D Em7
+  - id: couplet1
+    item: !Chords
+      title: couplet 1
+      type: couplet
+      section_body: null
+      rows:
+        - Em C | D G | x3
+  - id: refrain1
+    item: !Chords
+      title: refrain 1
+      type: refrain
+      section_body: null
+      rows:
+        - Em | G | C | C G | x2
+  - id: harmonica2
+    item: !Ref
+      title: harmonica 2
+      section_body: null
+      type: solo
+      link: harmonica1
+  - id: riff2
+    item: !Ref
+      title: riff 2
+      section_body: null
+      type: riff
+      link: riff1
+  - id: couplet2
+    item: !Ref
+      title: couplet 2
+      section_body: null
+      type: couplet
+      link: couplet1
+  - id: refrain2
+    item: !Ref
+      title: refrain 2
+      section_body: null
+      type: refrain
+      link: refrain1
+  - id: harmonica3
+    item: !Ref
+      title: harmonica 3
+      section_body: null
+      type: solo
+      link: harmonica1
+  - id: outro
+    item: !Chords
+      title: outro
+      type: outro
+      section_body: null
+      rows:
+        - Em7 | D Em7 | x3
+        - Em | G | C | C G
+meta:
+  date: "2027-01-01"
